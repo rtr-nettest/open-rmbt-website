@@ -43,7 +43,9 @@
     "shell-quote": "^1.11.0",
     "source-map-js": "^1.2.2",
     "@modelcontextprotocol/sdk": "^1.31.0",
-    "follow-redirects": "^1.16.1"
+    "follow-redirects": "^1.16.1",
+    "ws": "^8.23.1",
+    "terser": "^5.51.4"
   },
   "dependencies": {
     "@angular/animations": "22.2.3",
@@ -93,7 +95,7 @@
     "@types/node": "^24.15.0",
     "baseline-browser-mapping": "^2.9.19",
     "concurrently": "^9.2.1",
-    "http-proxy-middleware": "^3.0.5",
+    "http-proxy-middleware": "^3.0.11",
     "husky": "^9.1.7",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~5.2.0",
