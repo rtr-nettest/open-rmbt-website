@@ -43,7 +43,7 @@
     "shell-quote": "^1.11.0",
     "source-map-js": "^1.2.2",
     "@modelcontextprotocol/sdk": "^1.31.0",
-    "follow-redirects": "^1.16.1",
+    "follow-redirects": "^1.16.3",
     "ws": "^8.23.1",
     "terser": "^5.51.4"
   },
