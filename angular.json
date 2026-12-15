@@ -201,6 +201,33 @@
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "open-rmbt-angular:build:development",
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest",
+            "coverage": true,
+            "coverageReporters": ["text-summary", "html", "lcovonly"],
+            "coverageInclude": ["src/app/**/*.ts"],
+            "coverageThresholds": {
+              "statements": 19,
+              "branches": 21,
+              "functions": 16,
+              "lines": 18
+            },
+            "coverageExclude": [
+              "src/**/*.spec.ts",
+              "src/**/*.interface.ts",
+              "src/**/*.routes.ts",
+              "src/**/*.config.ts",
+              "src/environments/**",
+              "src/main.ts",
+              "src/main.server.ts",
+              "src/server.ts"
+            ]
+          }
         }
       }
     }

@@ -38,6 +38,12 @@ jobs:
       - run: |
           npm audit || echo "npm audit failed, but proceeding"
       - run: npm run ng analytics off
+      # Run the unit tests (vitest, jsdom - no browser needed) before any build
+      # so a failing test or a coverage drop below the configured thresholds
+      # fails the workflow and blocks the builds below. --no-watch is explicit
+      # because this job unsets CI (env.CI above), which would otherwise leave
+      # the test runner in watch mode and hang.
+      - run: npm test -- --no-watch
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:

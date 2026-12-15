@@ -6,7 +6,11 @@ import {
   NativeDateAdapter,
 } from "@angular/material/core"
 import dayjs from "dayjs"
+import utc from "dayjs/plugin/utc"
+import timezone from "dayjs/plugin/timezone" // depends on the utc plugin
 import { IRecentMeasurement } from "../../opendata/interfaces/recent-measurements-response.interface"
+dayjs.extend(utc)
+dayjs.extend(timezone)
 
 export const APP_DATE_FORMAT = "YYYY-MM-DD"
 export const APP_DATE_TIME_FORMAT = "YYYY-MM-DD HH:mm:ss"
