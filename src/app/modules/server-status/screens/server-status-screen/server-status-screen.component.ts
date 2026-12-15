@@ -74,10 +74,14 @@ export class ServerStatusScreenComponent extends SeoComponent implements OnInit 
           : "fa-solid fa-circle-xmark app-server-status--offline",
       transformValue: (server) =>
         this.i18nStore.translate(server.reachable ? "Online" : "Offline"),
+      // `server` is empty when the table renders the header cell; only colour
+      // real rows so the "Status" header keeps the default text colour.
       getNgClass: (server) =>
-        server && server.reachable
+        server?.reachable
           ? "app-server-status--online"
-          : "app-server-status--offline",
+          : server
+            ? "app-server-status--offline"
+            : "",
     },
     {
       header: "Server",
