@@ -3,9 +3,19 @@ import path from "path"
 import { execSync } from "child_process"
 
 async function main() {
-  const packagesTree = JSON.parse(
-    execSync("npm ls --json --all", { encoding: "utf-8" })
-  )
+  // `npm ls` exits non-zero when the installed tree has extraneous or invalid
+  // packages (harmless here — e.g. deps hoisted from the rmbtws submodule) but
+  // still prints the full JSON tree to stdout, so fall back to that on throw.
+  let lsJson: string
+  try {
+    lsJson = execSync("npm ls --json --all", {
+      encoding: "utf-8",
+      maxBuffer: 64 * 1024 * 1024,
+    })
+  } catch (e: any) {
+    lsJson = e.stdout
+  }
+  const packagesTree = JSON.parse(lsJson)
   const packagesInfo = await getPackageInfo(packagesTree)
   fs.writeFileSync(
     path.resolve(__dirname, "../dependencies.json"),
@@ -15,7 +25,10 @@ async function main() {
 }
 
 async function getPackageInfo(pack: any, name?: string): Promise<any[]> {
-  const url = pack.resolved?.split("-")[0]
+  // Derive the registry metadata URL from the tarball URL
+  // (".../<name>/-/<file>.tgz" -> ".../<name>"). The previous split("-")[0]
+  // broke on any hyphenated package name (e.g. glob-parent -> glob).
+  const url = pack.resolved?.replace(/\/-\/[^/]+$/, "")
   console.log("Processing package:", pack.name || name, ". Resolved URL:", url)
   const { dependencies } = pack
   let result

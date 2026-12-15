@@ -29,7 +29,9 @@
   },
   "ts-node": {
     "compilerOptions": {
-      "module": "commonjs"
+      "module": "commonjs",
+      "moduleResolution": "node",
+      "types": ["node"]
     }
   }
 }
